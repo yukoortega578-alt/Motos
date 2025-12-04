@@ -210,6 +210,52 @@ h2 {
 <footer>© 2025 Noemí Motitos · Todos los derechos reservados</footer>
 </body>
 </html>
+<script>
+// ID de tu Google Sheet
+const sheetID = "1LqU5i8nt26a_eDA9wVqe8h7F0sQDsXCcqn2bcD5aVws";
+
+// URL en formato CSV
+const url = `https://docs.google.com/spreadsheets/d/${sheetID}/export?format=csv`;
+
+async function cargarMotos() {
+  try {
+    const res = await fetch(url);
+    const data = await res.text();
+
+    // Convertir CSV → filas (separadas)
+    const lineas = data.split("\n").map(l => l.split(","));
+
+    // Quitar la fila de encabezados
+    lineas.shift();
+
+    const contenedor = document.querySelector(".motos");
+    contenedor.innerHTML = "";
+
+    lineas.forEach(fila => {
+      const nombre = fila[0] || "Sin nombre";
+      const descripcion = fila[1] || "Sin descripción";
+      const imagen = fila[2] || "";
+
+      const tarjeta = `
+        <div class="moto">
+          <img src="${imagen}" alt="${nombre}">
+          <h3>${nombre}</h3>
+          <p>${descripcion}</p>
+        </div>
+      `;
+
+      contenedor.innerHTML += tarjeta;
+    });
+
+  } catch (error) {
+    console.error("Error al cargar la base de datos:", error);
+  }
+}
+
+// Llamar la función
+cargarMotos();
+</script>
+
 moto1.png
 moto2.png
 moto3.png
